@@ -995,3 +995,19 @@ findshow expanse
 #1754008546
 findshow "last ship"
 exit
+#1787249195
+/Volumes/ExternalHome/rtruell/GitRepositories/GitHub/mine/dotfiles/linux.sh; exit
+#1788024694
+diskutil list
+#1788024947
+diskutil unmountDisk /dev/disk3
+#1788025123
+sudo dd if="debian-13.6.0-amd64-netinst.iso" of=/dev/rdisk3 bs=4M status=progress
+#1788025678
+diskutil list
+#1788025703
+diskutil unmountDisk /dev/disk3
+#1788025724
+sudo dd if="debian-13.6.0-amd64-netinst.iso" of=/dev/rdisk3 bs=4M status=progress
+#1788025930
+diskutil eject /dev/disk3
