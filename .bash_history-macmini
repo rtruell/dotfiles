@@ -1011,3 +1011,11 @@ diskutil unmountDisk /dev/disk3
 sudo dd if="debian-13.6.0-amd64-netinst.iso" of=/dev/rdisk3 bs=4M status=progress
 #1788025930
 diskutil eject /dev/disk3
+#1790804425
+diskutil list
+#1790804595
+diskutil unmountDisk /dev/disk3
+#1790804761
+sudo dd if="debian-13.7.0-amd64-netinst.iso" of=/dev/rdisk3 bs=4M status=progress
+#1790804871
+diskutil eject /dev/disk3
