@@ -1023,3 +1023,5 @@ diskutil eject /dev/disk3
 /Users/rtruell/Applications/uniclip; exit
 #1791233177
 uniclip
+#1791236494
+diskutil list
