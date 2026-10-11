@@ -1025,3 +1025,21 @@ diskutil eject /dev/disk3
 uniclip
 #1791236494
 diskutil list
+#1791753781
+uniclip
+#1791753801
+cd applications
+#1791753821
+uniclip
+#1791753827
+./uniclip
+#1791753968
+mv uniclip /usr/bin/uniclip
+#1791754009
+root mv uniclip /usr/bin/uniclip
+#1791754150
+sudo mv uniclip /usr/bin/uniclip
+#1791754160
+uniclip
+#1791754181
+sudo rm /usr/bin/uniclip
