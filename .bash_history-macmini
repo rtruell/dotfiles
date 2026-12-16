@@ -1047,3 +1047,5 @@ sudo rm /usr/bin/uniclip
 ifconfig
 #1792688633
 ping duckduckgo.com
+#1797455355
+ioreg -l -p IODeviceTree | grep firmware-abi
