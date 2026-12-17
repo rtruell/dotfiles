@@ -442,6 +442,7 @@ if [[ "${retcode}" == 0 ]]; then
               ;;
            *)
               declare -a programs=(
+                "1password"
                 "first"
                 "freequide"
                 "google-earth"

@@ -43,6 +43,9 @@ export SYSTEM_VERSION
 # find os release name
 if [ "${SYSTEM_TYPE}" == "macOS" ]; then
   case "${SYSTEM_VERSION}" in
+       27*) RELEASE_NAME="Golden Gate" ;;
+       26*) RELEASE_NAME="Tahoe" ;;
+       15*) RELEASE_NAME="Sequoia" ;;
        14*) RELEASE_NAME="Sonoma" ;;
        13*) RELEASE_NAME="Ventura" ;;
        12*) RELEASE_NAME="Monterey" ;;

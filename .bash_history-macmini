@@ -1049,3 +1049,125 @@ ifconfig
 ping duckduckgo.com
 #1797455355
 ioreg -l -p IODeviceTree | grep firmware-abi
+#1797527973
+$(curl -Ls brew.sh | grep -i "install.sh" | sed 's|<[^>]*>||g')
+#1797528025
+curl -Ls brew.sh | grep -i "install.sh" | sed 's|<[^>]*>||g'
+#1797528281
+curl -Ls brew.sh | grep -i "supports" | sed 's|<[^>]*>||g'
+#1797528298
+curl -Ls brew.sh | grep -i "supports macOS" | sed 's|<[^>]*>||g'
+#1797528348
+curl -Ls brew.sh | grep -i "macOS" | sed 's|<[^>]*>||g'
+#1797528358
+curl -Ls brew.sh | grep -i "macOS " | sed 's|<[^>]*>||g'
+#1797528368
+curl -Ls brew.sh | grep -i "macOS (" | sed 's|<[^>]*>||g'
+#1797528385
+curl -Ls brew.sh | grep -i "macOS \(" | sed 's|<[^>]*>||g'
+#1797528423
+curl -Ls brew.sh | grep -i "macOS \(" |cut -d' ' -f 6 | sed 's|<[^>]*>||g'
+#1797528431
+curl -Ls brew.sh | grep -i "macOS \(" |cut -d' ' -f 5 | sed 's|<[^>]*>||g'
+#1797528468
+curl -Ls brew.sh | grep -i "macOS \(" |cut -d' ' -f 13 | sed 's|<[^>]*>||g'
+#1797528484
+curl -Ls brew.sh | grep -i "macOS \(" |cut -d' ' -f 14 | sed 's|<[^>]*>||g'
+#1797528495
+curl -Ls brew.sh | grep -i "macOS \(" |cut -d' ' -f 16 | sed 's|<[^>]*>||g'
+#1797528573
+brew_macOS_version=$(curl -Ls brew.sh | grep -i "macOS \(" |cut -d' ' -f 16 | sed 's|<[^>]*>||g')
+#1797528599
+echo $brew_macOS_version
+#1797528606
+;s
+#1797528621
+ls -a
+#1797528649
+cat ./.systeminfo
+#1797528713
+source ./.systeminfo
+#1797528790
+eco $SYSTEM_TYPE
+#1797528797
+ecHo $SYSTEM_TYPE
+#1797528805
+ecHo $SYSTEM_VESION
+#1797528814
+ecHo $SYSTEM_VERSION
+#1797528855
+ecHo $RELEASE_NAME
+#1797528892
+ecHo $brew_macOS_version
+#1797528994
+if ($SYSTEM_VERSION < $brew_macOS_version) then printf "no good" endif
+#1797529026
+if ($SYSTEM_VERSION < $brew_macOS_version) then printf "no good"; endif
+#1797529043
+if ($SYSTEM_VERSION < $brew_macOS_version) then; printf "no good"; endif
+#1797529068
+if ($SYSTEM_VERSION < $brew_macOS_version) then echo "no good"; endif
+#1797529147
+if [[ $SYSTEM_VERSION < $brew_macOS_version ]] then echo "no good"; endif
+#1797529178
+if [[ $SYSTEM_VERSION < $brew_macOS_version ]] then; echo "no good"; endif
+#1797529201
+if [[ $SYSTEM_VERSION -lt $brew_macOS_version ]] then; echo "no good"; endif
+#1797529226
+if [[ "$SYSTEM_VERSION" -lt "$brew_macOS_version" ]] then; echo "no good"; endif
+#1797529256
+if [[ "$SYSTEM_VERSION" -lt "$brew_macOS_version" ]]; then echo "no good"; endif
+#1797529326
+if [[ "${SYSTEM_VERSION}" -lt "${brew_macOS_version}" ]]; then echo "no good"; endif
+#1797529501
+if [[ "${SYSTEM_VERSION}" < "${brew_macOS_version}" ]]; then echo "no good"; fi
+#1797529513
+if [[ "${SYSTEM_VERSION}" -lt "${brew_macOS_version}" ]]; then echo "no good"; fi
+#1797529533
+if [[ "${SYSTEM_VERSION}" < "${brew_macOS_version}" ]]; then echo "no good"; fi
+#1797529548
+echo 
+#1797529578
+echo $SSYSTEM_VERSION
+#1797529584
+echo $SYSTEM_VERSION
+#1797529602
+echo $brew_macOS_version
+#1797529655
+SYSTEM_VERSION=16
+#1797529659
+echo $SYSTEM_VERSION
+#1797529665
+echo $brew_macOS_version
+#1797529672
+if [[ "${SYSTEM_VERSION}" < "${brew_macOS_version}" ]]; then echo "no good"; fi
+#1797529701
+SYSTEM_VERSION=10
+#1797529705
+if [[ "${SYSTEM_VERSION}" < "${brew_macOS_version}" ]]; then echo "no good"; fi
+#1797529714
+SYSTEM_VERSION=10.10.5
+#1797529716
+if [[ "${SYSTEM_VERSION}" < "${brew_macOS_version}" ]]; then echo "no good"; fi
+#1797529829
+brew_macOS_version=$(curl -Ls brew.sh | grep -i "macOS \(" |cut -d' ' -f 16 | sed 's|<[^>]*>||g')
+#1797529845
+$(curl -Ls brew.sh | grep -i "macOS \(" |cut -d' ' -f 16 | sed 's|<[^>]*>||g')
+#1797529861
+curl -Ls brew.sh | grep -i "macOS \(" |cut -d' ' -f 16 | sed 's|<[^>]*>||g'
+#1797529877
+brew_macOS_version=$(curl -Ls brew.sh | grep -i "macOS \(" |cut -d' ' -f 16 | sed 's|<[^>]*>||g')
+#1797530020
+if [[ "${SYSTEM_VERSION}" < "${brew_macOS_version}" ]]; then echo "no good"; fi
+#1797530109
+echo $SYSTEM_VERSION
+#1797530117
+echo $brew_macOS_version
+#1797530147
+SYSTEM_VERSION=15
+#1797530174
+if [[ "${SYSTEM_VERSION}" -ge "${brew_macOS_version}" ]]; then echo "good to go"; fi
+#1797530186
+SYSTEM_VERSION=16
+#1797530190
+if [[ "${SYSTEM_VERSION}" -ge "${brew_macOS_version}" ]]; then echo "good to go"; fi
