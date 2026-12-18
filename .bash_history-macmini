@@ -1171,3 +1171,61 @@ if [[ "${SYSTEM_VERSION}" -ge "${brew_macOS_version}" ]]; then echo "good to go"
 SYSTEM_VERSION=16
 #1797530190
 if [[ "${SYSTEM_VERSION}" -ge "${brew_macOS_version}" ]]; then echo "good to go"; fi
+#1797547203
+echo $computername
+#1797547253
+hostname -s
+#1797547296
+computername=hostname -s
+#1797547311
+computername=$(hostname -s)
+#1797547320
+echo computername
+#1797547329
+echo $computername
+#1797547384
+if [["$computername" == "mini*"}}; then echo macmini; fi
+#1797547419
+if [[ "$computername" == "mini"* }}; then echo macmini; fi
+#1797547544
+if [[ "${computername}" = "mini"* }}; then echo macmini; fi
+#1797547591
+if [[ "${computername}" = "mini"* ]]; then echo macmini; fi
+#1797547607
+if [[ "${computername}" = "mini*" ]]; then echo macmini; fi
+#1797547621
+if [[ "${computername}" == "mini"* ]]; then echo macmini; fi
+#1797547627
+if [[ "${computername}" == "mini*" ]]; then echo macmini; fi
+#1797547676
+if [[ "${computername}" eq "mini*" ]]; then echo macmini; fi
+#1797547681
+if [[ "${computername}" -eq "mini*" ]]; then echo macmini; fi
+#1797547694
+if [[ "${computername}" -eq "mini"* ]]; then echo macmini; fi
+#1797547725
+if [[ "${computername}" -eq {"mini"*} ]]; then echo macmini; fi
+#1797547749
+if [[ "${computername}" -eq {"mac"*} ]]; then echo macmini; fi
+#1797547769
+if [[ "${computername}" -eq "mac"* ]]; then echo macmini; fi
+#1797547780
+if [[ "${computername}" -eq "mac*" ]]; then echo macmini; fi
+#1797547819
+if [[ "${SYSTEM_VERSION}" -ge "${brew_macOS_version}" ]]; then echo "good to go"; fi
+#1797547867
+ls -a
+#1797548333
+if [[ "$computername" -eq "mac*" ]]; then echo macmini; fi
+#1797548346
+if [[ "$computername" -eq "mac"* ]]; then echo macmini; fi
+#1797548793
+if [[ $computer == "mac"* ]]; then echo its there; fi
+#1797548805
+if [[ $computer == *"mac"* ]]; then echo its there; fi
+#1797548824
+if [[ $computername == "mac"* ]]; then echo its there; fi
+#1797549787
+echo $computername
+#1797625406
+echo $BASH_VERSION

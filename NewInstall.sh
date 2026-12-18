@@ -83,8 +83,10 @@ username=$(logname)
 # get info about the OS that was just installed
 source ./.systeminfo
 
-# get the computer's host name, stripping off the domain name if it's there
+# get the computer's host name, stripping off the domain name if it's there and
+# converting it to lowercase
 computername=$(hostname -s)
+computername="${computername,,}"
 
 # determine if installing in a Virtual Machine (VM) and, if so, set the computer
 # name to indicate this.  the new computer name is based on the OS being
@@ -305,33 +307,36 @@ if [[ "${retcode}" == 0 ]]; then
 
     # if not installing on macOS, copy KDE configuration files
     if [[ "${SYSTEM_TYPE}" != "macOS" ]]; then
-      # configure the lock screen
-      lock_screen_clock="/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/components/Clock.qml"
-      if [[ -f "${lock_screen_clock}" ]]; then  # if the lock screen clock display exists (which it should)
-        print_warn "The lock screen clock display already exists\n"  # say so
-        sudo mv "${lock_screen_clock}" "${lock_screen_clock}".orig  # and back it up for later comparison
-        print_result "${?}" "Backed it up for later comparison"
-      fi
-      sudo cp -a Clock-lock.qml "${lock_screen_clock}"  # copy the new lock screen display
-      print_result "${?}" "Copied the new lock screen display"
-      sudo chown root: "${lock_screen_clock}"  # change its ownership
-      print_result "${?}" "Changed its ownership"
-      sudo chmod 644 "${lock_screen_clock}"  # and change its permissions
-      print_result "${?}" "Changed its permissions"
-
-      # configure the login screen
-      login_screen_clock="/usr/lib/x86_64-linux-gnu/qt5/qml/SddmComponents/Clock.qml"
-      if [[ -f "${login_screen_clock}" ]]; then  # if the login screen clock display exists (which it should)
-        print_warn "The login screen clock display already exists\n"  # say so
-        sudo mv "${login_screen_clock}" "${login_screen_clock}".orig  # and back it up for later comparison
-        print_result "${?}" "Backed it up for later comparison"
-      fi
-      sudo cp -a Clock-login.qml "${login_screen_clock}"  # copy the new login screen display
-      print_result "${?}" "Copied the new login screen display"
-      sudo chown root: "${login_screen_clock}"  # change its ownership
-      print_result "${?}" "Changed its ownership"
-      sudo chmod 644 "${login_screen_clock}"  # and change its permissions
-      print_result "${?}" "Changed its permissions"
+      # KDE 6 changed the location of the lock and login screen files and I
+      # haven't been able to find them. So, commented out the lines configuring
+      # them until I do find them.
+#       # configure the lock screen
+#       lock_screen_clock="/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/components/Clock.qml"
+#       if [[ -f "${lock_screen_clock}" ]]; then  # if the lock screen clock display exists (which it should)
+#         print_warn "The lock screen clock display already exists\n"  # say so
+#         sudo mv "${lock_screen_clock}" "${lock_screen_clock}".orig  # and back it up for later comparison
+#         print_result "${?}" "Backed it up for later comparison"
+#       fi
+#       sudo cp -a Clock-lock.qml "${lock_screen_clock}"  # copy the new lock screen display
+#       print_result "${?}" "Copied the new lock screen display"
+#       sudo chown root: "${lock_screen_clock}"  # change its ownership
+#       print_result "${?}" "Changed its ownership"
+#       sudo chmod 644 "${lock_screen_clock}"  # and change its permissions
+#       print_result "${?}" "Changed its permissions"
+#
+#       # configure the login screen
+#       login_screen_clock="/usr/lib/x86_64-linux-gnu/qt5/qml/SddmComponents/Clock.qml"
+#       if [[ -f "${login_screen_clock}" ]]; then  # if the login screen clock display exists (which it should)
+#         print_warn "The login screen clock display already exists\n"  # say so
+#         sudo mv "${login_screen_clock}" "${login_screen_clock}".orig  # and back it up for later comparison
+#         print_result "${?}" "Backed it up for later comparison"
+#       fi
+#       sudo cp -a Clock-login.qml "${login_screen_clock}"  # copy the new login screen display
+#       print_result "${?}" "Copied the new login screen display"
+#       sudo chown root: "${login_screen_clock}"  # change its ownership
+#       print_result "${?}" "Changed its ownership"
+#       sudo chmod 644 "${login_screen_clock}"  # and change its permissions
+#       print_result "${?}" "Changed its permissions"
 
       # change to the '.config' directory and copy files
       cd .config  # change to the directory where the KDE configuration files are
