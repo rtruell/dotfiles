@@ -40,8 +40,7 @@ if [[ "${computername}" == "nas"* ]]; then
   sudo mount --bind /nas/xmltv "${HOME}"/.xmltv  # mount the 'xmltv' directory off the SSD
   print_result "${?}" "Mounted '/nas/xmltv' -> '${HOME}/.xmltv'"
 
-  # install and configure 'apt-cacher-ng'
-  apt_package_installer "apt-cacher-ng"  # install 'apt-cacher-ng'
+  # configure 'apt-cacher-ng'
   sudo systemctl stop apt-cacher-ng  # stop 'apt-cacher-ng' to make configuration changes
   print_result "${?}" "Stopped 'apt-cacher-ng'"
   if [[ -d /nas/apt-cacher-ng/data ]]; then  # if '/nas/apt-cacher-ng/data' exists
