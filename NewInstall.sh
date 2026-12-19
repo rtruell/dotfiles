@@ -366,10 +366,10 @@ if [[ "${retcode}" == 0 ]]; then
         print_result "${?}" "Backed it up for later comparison"
       else
         if [[ -d "${dolphin_view_prop_dir}" ]]; then  # if the directory the file goes in already exists
-          print_result ${retcode} "'${dolphin_view_prop_dir}' already exists"  # say so
+          print_result "${?}" "'${dolphin_view_prop_dir}' already exists"  # say so
         else
           mkdir -p "${dolphin_view_prop_dir}"  # otherwise, create it (and its parent directories as needed)
-          print_result ${retcode} "Created '${dolphin_view_prop_dir}'"  # say so
+          print_result "${?}" "Created '${dolphin_view_prop_dir}'"  # say so
         fi
       fi
       cp -a .directory "${dolphin_view_prop_dir}"  # copy the updated file
