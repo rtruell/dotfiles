@@ -3,19 +3,19 @@
 # some functions to save duplicating (or worse) code
 function add_webmin {
   # add the repository for Webmin to 'apt'
-  sudo "${HOME}"/bin/add-apt-key --acng https://download.webmin.com/jcameron-key.asc webmin "deb https://download.webmin.com/download/repository sarge contrib"
+  sudo "${HOME}"/bin/add-apt-key https://download.webmin.com/jcameron-key.asc webmin "deb https://download.webmin.com/download/repository sarge contrib"
   print_result "${?}" "Added the Webmin repository to 'apt'"
 }
 
 function add_sublime {
   # add the repository for Sublime Text/Merge to 'apt'
-  sudo "${HOME}"/bin/add-apt-key --acng https://download.sublimetext.com/sublimehq-pub.gpg sublimehq "deb https://download.sublimetext.com/ apt/stable/"
+  sudo "${HOME}"/bin/add-apt-key https://download.sublimetext.com/sublimehq-pub.gpg sublimehq "deb https://download.sublimetext.com/ apt/stable/"
   print_result "${?}" "Added the Sublime Text/Merge repository to 'apt'"
 }
 
 function add_bcompare {
   # add the repository for Beyond Compare to 'apt'
-  sudo "${HOME}"/bin/add-apt-key --acng https://www.scootersoftware.com/RPM-GPG-KEY-scootersoftware bcompare "deb https://www.scootersoftware.com/ bcompare4 non-free"
+  sudo "${HOME}"/bin/add-apt-key https://www.scootersoftware.com/RPM-GPG-KEY-scootersoftware bcompare "deb https://www.scootersoftware.com/ bcompare4 non-free"
   print_result "${?}" "Added the Beyond Compare repository to 'apt'"
 }
 
@@ -23,7 +23,7 @@ function add_bcompare {
 # case I want/need it in the future
 function add_docker {
   # add the repository for Docker to 'apt'
-  sudo "${HOME}"/bin/add-apt-key --acng https://download.docker.com/linux/debian/gpg docker "deb [arch=$(dpkg --print-architecture)] https://download.docker.com/linux/debian $(lsb_release -cs) stable"
+  sudo "${HOME}"/bin/add-apt-key https://download.docker.com/linux/debian/gpg docker "deb [arch=$(dpkg --print-architecture)] https://download.docker.com/linux/debian $(lsb_release -cs) stable"
   print_result "${?}" "Added the Docker repository to 'apt'"
 }
 
@@ -31,27 +31,20 @@ function add_docker {
 # case I want/need it in the future
 function add_php8 {
   # add the repository for PHP 8 to 'apt'
-  sudo "${HOME}"/bin/add-apt-key --acng https://packages.sury.org/php/apt.gpg php8 "deb https://packages.sury.org/php/ $(lsb_release -cs) main"
+  sudo "${HOME}"/bin/add-apt-key https://packages.sury.org/php/apt.gpg php8 "deb https://packages.sury.org/php/ $(lsb_release -cs) main"
   print_result "${?}" "Added the PHP 8 repository to 'apt'"
 }
 
 function add_owncloud_server {
   # add the repository for ownCloud server to 'apt'
-  sudo "${HOME}"/bin/add-apt-key --acng https://download.opensuse.org/repositories/isv:ownCloud:server:10/Debian_11/Release.key ocserver "deb https://download.opensuse.org/repositories/isv:/ownCloud:/server:/10/Debian_11/ /"
+  sudo "${HOME}"/bin/add-apt-key https://download.opensuse.org/repositories/isv:ownCloud:server:10/Debian_11/Release.key ocserver "deb https://download.opensuse.org/repositories/isv:/ownCloud:/server:/10/Debian_11/ /"
   print_result "${?}" "Added the ownCloud server repository to 'apt'"
 }
 
 function add_owncloud_client {
   # add the repository for ownCloud client to 'apt'
-  sudo "${HOME}"/bin/add-apt-key --acng https://download.owncloud.com/desktop/ownCloud/stable/latest/linux/Debian_11/Release.key occlient "deb https://download.owncloud.com/desktop/ownCloud/stable/latest/linux/Debian_11/ /"
+  sudo "${HOME}"/bin/add-apt-key https://download.owncloud.com/desktop/ownCloud/stable/latest/linux/Debian_11/Release.key occlient "deb https://download.owncloud.com/desktop/ownCloud/stable/latest/linux/Debian_11/ /"
   print_result "${?}" "Added the ownCloud client repository to 'apt'"
-}
-
-function create_proxy_file {
-  printf "Acquire::http { Proxy \"http://nas:3142\"; };\n" | sudo tee /etc/apt/apt.conf.d/00proxy >/dev/null  # create the 'apt' proxy config file
-  print_result "${?}" "Created '/etc/apt/apt.conf.d/00proxy'"
-  sudo chmod 644 /etc/apt/apt.conf.d/00proxy  # and set its permissions
-  print_result "${?}" "Changed permissions for '/etc/apt/apt.conf.d/00proxy'"
 }
 
 # discovered when installing from the Debian 11.2.0 DVD that the installer
@@ -81,49 +74,10 @@ print_result "${?}" "Updated '/etc/apt/sources.list' with the 'contrib' and 'non
 
 # add software repositories to 'apt' based on the computer name
 case "${computername,,}" in
-  nas*) add_webmin; add_sublime; add_bcompare; add_owncloud_server ;;
+  nas*) add_webmin; add_sublime; add_bcompare ;;
   rpi*) add_webmin; add_sublime ;;
   *) add_webmin; add_sublime; add_bcompare ;;
 esac
-
-# add a file to '/etc/apt/apt.conf.d' so that this machine will proxy 'apt'
-# requests through 'apt-cacher-ng'.  first, check to see if that directory
-# exists.  this is actually a paranoia check...it should have been created
-# during the base OS installation.  if it wasn't, it will be created here, but
-# there will probably be problems during the operation of the OS, since files
-# that should have been installed weren't :-(  then check for the existence of
-# the proxy config file and create it if necessary
-
-if [[ -d /etc/apt/apt.conf.d ]]; then
-  print_result "${?}" "'/etc/apt/apt.conf.d' exists"
-  if [[ -e /etc/apt/apt.conf.d/00proxy ]]; then  # the directory exists, so check to see if the proxy config file is already in it
-    print_result "${?}" "'/etc/apt/apt.conf.d/00proxy' exists"
-    if [[ $(grep -i 'nas:3142' /etc/apt/apt.conf.d/00proxy) ]]; then  # it is, so check to see if the proxy config is in it
-      print_result "${?}" "and already contains the proxy config"
-    else
-      grep_result="${?}"  # it isn't, so print some warning messages, back up the current file and create the new one
-      print_warn ${grep_result} "but doesn't contain the proxy config"
-      print_warn ${grep_result} "backing it up for later comparison"
-      print_warn ${grep_result} "and creating a new one"
-      sudo mv /etc/apt/apt.conf.d/00proxy /etc/apt/apt.conf.d/00proxy-old
-      print_result "${?}" "backed up '/etc/apt/apt.conf.d/00proxy'"
-      create_proxy_file
-    fi
-  else
-    create_proxy_file  # it isn't, so create the file
-  fi
-else
-  sudo mkdir -p /etc/apt/apt.conf.d  # the directory doesn't exist, so create it
-  print_result "${?}" "Created '/etc/apt/apt.conf.d'"
-  sudo chmod 755 /etc/apt/apt.conf.d  # change its' permissions
-  print_result "${?}" "Changed permissions for '/etc/apt/apt.conf.d'"
-  create_proxy_file  # create the file with the proxy config
-fi
-
-# changes to the configuration for 'apt' and 'apt-cacher-ng' are done, so
-# restart 'apt-cacher-ng' again
-sudo systemctl restart apt-cacher-ng
-print_result "${?}" "'apt-cacher-ng' restarted"
 
 # update apt to pick up the new repositories, and then do an upgrade, just in
 # case.  one of the times this script was run caused a problem I've never had

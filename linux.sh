@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# if installing to 'nas' or 'nasbackup', 'XMLTV' and 'apt-cacher-ng' get
+# if installing to 'nas' or 'nasbackup', 'XMLTV' gets
 # installed, so create any necessary directories, check to make sure data and
 # configuration files aren't going to be clobbered, and mount the data and
 # configuration directories off the SSD
@@ -40,73 +40,6 @@ if [[ "${computername}" == "nas"* ]]; then
   sudo mount --bind /nas/xmltv "${HOME}"/.xmltv  # mount the 'xmltv' directory off the SSD
   print_result "${?}" "Mounted '/nas/xmltv' -> '${HOME}/.xmltv'"
 
-  # configure 'apt-cacher-ng'
-  sudo systemctl stop apt-cacher-ng  # stop 'apt-cacher-ng' to make configuration changes
-  print_result "${?}" "Stopped 'apt-cacher-ng'"
-  if [[ -d /nas/apt-cacher-ng/data ]]; then  # if '/nas/apt-cacher-ng/data' exists
-    print_result "${?}" "'/nas/apt-cacher-ng/data' already exists"  # say so
-  else
-    sudo mkdir -p /nas/apt-cacher-ng/data  # otherwise, create it
-    print_result "${?}" "'/nas/apt-cacher-ng/data' created"
-    sudo chown apt-cacher-ng:apt-cacher-ng /nas/apt-cacher-ng/data  # and change ownership of the new data directory
-    print_result "${?}" "Chanaged ownership of '/nas/apt-cacher-ng/data'"
-  fi
-  if [[ -d /nas/apt-cacher-ng/config ]]; then  # if '/nas/apt-cacher-ng/config' exists
-    print_result "${?}" "'/nas/apt-cacher-ng/config' already exists"  # say so
-  else
-    sudo mkdir -p /nas/apt-cacher-ng/config  # otherwise, create it
-    print_result "${?}" "'/nas/apt-cacher-ng/config' created"
-  fi
-  if [[ "$(ls -A /var/cache/apt-cacher-ng)" ]]; then  # check for files/directories in '/var/cache/apt-cacher-ng'
-    print_warn "'/var/cache/apt-cacher-ng' has files/directories in it\n"
-    if [[ "$(ls -A /nas/apt-cacher-ng/data)" ]]; then  # there were some, so check for files/directories in '/nas/apt-cacher-ng/data'
-      print_warn "'/nas/apt-cacher-ng/data' has files/directories in it\n"
-      diff -q /var/cache/apt-cacher-ng /nas/apt-cacher-ng/data >/dev/null  # there were some, so compare the directories
-      if [[ "${?}" == 0 ]]; then  # if the directories are identical
-        print_result "${?}" "The directories are identical"  # say so
-      else
-        print_warn "The directories are different\n"  # otherwise, warn that the directories are different
-        sudo cp -a /var/cache/apt-cacher-ng /var/cache/apt-cacher-ng.orig  # and back up '/var/cache/apt-cacher-ng' for later comparison
-        print_result "${?}" "Backed up '/var/cache/apt-cacher-ng' for later comparison"
-      fi
-      sudo rm -rf /var/cache/apt-cacher-ng/*  # delete the files/directories in '/var/cache/apt-cacher-ng'
-      print_result "${?}" "Deleted the files/directories in '/var/cache/apt-cacher-ng'"
-    else
-      sudo mv /var/cache/apt-cacher-ng/* /nas/apt-cacher-ng/data  # move 'apt-cacher-ng' data files to their new location off the SSD
-      print_result "${?}" "Moved 'apt-cacher-ng' data files to '/nas/apt-cacher-ng/data'"
-    fi
-  fi
-  sudo mount --bind /nas/apt-cacher-ng/data /var/cache/apt-cacher-ng  # mount the new 'apt-cacher-ng' data directory location to the old one
-  print_result "${?}" "Mounted '/nas/apt-cacher-ng/data' -> '/var/cache/apt-cacher-ng'"
-  if [[ "$(ls -A /etc/apt-cacher-ng)" ]]; then  # check for files/directories in '/etc/apt-cacher-ng'
-    print_warn "'/etc/apt-cacher-ng' has files/directories in it\n"
-    if [[ "$(ls -A /nas/apt-cacher-ng/config)" ]]; then  # there were some, so check for files/directories in '/nas/apt-cacher-ng/config'
-      print_warn "'/nas/apt-cacher-ng/config' has files/directories in it\n"
-      sudo diff -q /etc/apt-cacher-ng /nas/apt-cacher-ng/config >/dev/null  # there were some, so compare the directories
-      if [[ "${?}" == 0 ]]; then  # if the directories are identical
-        print_result "${?}" "The directories are identical"  # say so
-      else
-        print_warn "The directories are different\n"  # otherwise, warn that the directories are different
-        sudo cp -a /etc/apt-cacher-ng /etc/apt-cacher-ng.orig  # and back up '/etc/apt-cacher-ng' for later comparison
-        print_result "${?}" "Backed up '/etc/apt-cacher-ng' for later comparison"
-      fi
-      sudo rm /etc/apt-cacher-ng/*  # delete the files/directories in '/etc/apt-cacher-ng'
-      print_result "${?}" "Deleted the files/directories in '/etc/apt-cacher-ng'"
-    else
-      sudo mv /etc/apt-cacher-ng/* /nas/apt-cacher-ng/config  # move 'apt-cacher-ng' configuration files to their new location off the SSD
-      print_result "${?}" "Moved 'apt-cacher-ng' configuration files to '/nas/apt-cacher-ng/config'"
-    fi
-  fi
-  sudo mount --bind /nas/apt-cacher-ng/config /etc/apt-cacher-ng  # mount the new 'apt-cacher-ng' configuration directory location to the old one
-  print_result "${?}" "Mounted '/nas/apt-cacher-ng/config' -> '/etc/apt-cacher-ng'"
-  sudo cp -a /etc/apt-cacher-ng/acng.conf /etc/apt-cacher-ng/acng.conf.orig  # back up the configuration file, just in case
-  print_result "${?}" "'apt-cacher-ng' config file backed up"
-  printf '\n%s\n' "# Allow data pass-through mode to CONNECT to everything" | sudo tee -a /etc/apt-cacher-ng/acng.conf >/dev/null  # add a separator line and header for a new section to the configuration file
-  print_result "${?}" "Added a blank separator line and a header for the new section"
-  printf '%s\n' "PassThroughPattern: .*" | sudo tee -a /etc/apt-cacher-ng/acng.conf >/dev/null  # add a pattern for 'pass-through' mode
-  print_result "${?}" "Added pattern for pass-through mode"
-  sudo systemctl start apt-cacher-ng  # changes to the config are done, so start 'apt-cacher-ng' again
-  print_result "${?}" "'apt-cacher-ng' restarted"
 fi
 
 # add third-party software repositories to 'apt'
@@ -608,10 +541,6 @@ printf '%s\n' "/nas/xmltv ${HOME}/.xmltv none bind 0 0" | sudo tee -a /etc/fstab
 print_result "${?}" "Added mount command for XMLTV to '/etc/fstab'"
 printf '%s\n' "/nas/mysql /var/lib/mysql none bind 0 0" | sudo tee -a /etc/fstab >/dev/null  # mount command for Mariadb
 print_result "${?}" "Added mount command for Mariadb to '/etc/fstab'"
-printf '%s\n' "/nas/apt-cacher-ng/data /var/cache/apt-cacher-ng none bind 0 0" | sudo tee -a /etc/fstab >/dev/null  # mount command for apt-cacher-ng data
-print_result "${?}" "Added mount command for 'apt-cacher-ng' data to '/etc/fstab'"
-printf '%s\n' "/nas/apt-cacher-ng/config /etc/apt-cacher-ng none bind 0 0" | sudo tee -a /etc/fstab >/dev/null  # mount command for apt-cacher-ng config
-print_result "${?}" "Added mount command for 'apt-cacher-ng' config to '/etc/fstab'"
 
 # update the locate database
 sudo updatedb

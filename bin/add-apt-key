@@ -59,15 +59,18 @@
 #   so, added not only the code to make these changes, but also an option to
 #   use the code...this way, the same program can be used to add both secure
 #   and non-secure repositories to 'apt'
+#
+# 2026-12-21  Rick Truell
+#
+# - I can't get apt-cacher-ng to work on Debin Trixie (13) so am removing all
+#   references to it from the script files.  Since I have unlimited data
+#   transfer and don't run many Linux computers, this shouldn't be a problem.
 
 # check if script is being run on Linux
 if [[ "$(uname)" != "Linux" ]]; then exit_error "Can only be run on Linux"; fi
 
 # check if script is run as root
 if [[ "$(id -u)" != "0" ]]; then exit_error "Must run as root"; fi
-
-# default is no 'apt-cacher-ng' processing
-configacng=0
 
 # location of the config file
 #configfile="/usr/local/etc/add-apt-key.conf"  # most people should probably use this.  I'm not most people :-)  - R.T.
@@ -78,12 +81,8 @@ tmppath="/tmp"
 
 # initial configuration variables.  these can be overwritten from the config file
 keypath="/usr/share/keyrings/"
-acngconfigdir="/etc/apt-cacher-ng/"
 verbosity="No"
 removetmp="No"
-
-# 'apt-cacher-ng' configuration file name
-acngconfigfile="acng.conf"
 
 # include configuration file
 if [[ -f "${configfile}" ]]; then
@@ -186,10 +185,6 @@ if [[ -z "${1}" ]]; then exit_error "need an option or a PGP keyfile as argument
 if [[ "${1:0:1}" == "-" ]]; then
   case "${1}" in
     -h | --help) printf '%s\n\n' "${helpmsg}"; exit 0;;
-    -a | --acng) shift
-                 if [[ $# != 3 ]]; then exit_error "'apt-cacher-ng' processing needs all 3 parameters"; fi
-                 configacng=1
-                 ;;
               *) exit_error "Invalid option";;
   esac
 fi
@@ -453,10 +448,6 @@ else  # it is, so parse it and create the necessary files
   # print message for APT repository installation
   printf '\n%s\n' "The files for '/etc/apt/sources.list.d' and '/etc/apt/preferences.d' have also"
   printf '%s' "been created."
-  if [[ "${configacng}" == 1 ]]; then
-    printf '%s\n' "  Additionally, the files necessary so that 'apt-cacher-ng' can"
-    printf '%s' "cache packages from this secure repository have been created."
-  fi
   printf '\n\n%s\n' "The repository is ready to be used.  Be sure to do 'sudo apt update' so that"
   printf '%s\n' "packages in the repository can be installed."
 fi
