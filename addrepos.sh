@@ -3,7 +3,8 @@
 # some functions to save duplicating (or worse) code
 function add_webmin {
   # add the repository for Webmin to 'apt'
-  sudo "${HOME}"/bin/add-apt-key https://download.webmin.com/jcameron-key.asc webmin "deb https://download.webmin.com/download/repository sarge contrib"
+  curl -o webmin-setup-repo.sh https://raw.githubusercontent.com/webmin/webmin/master/webmin-setup-repo.sh
+  sudo sh webmin-setup-repo.sh
   print_result "${?}" "Added the Webmin repository to 'apt'"
 }
 
