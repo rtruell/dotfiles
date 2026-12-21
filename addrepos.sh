@@ -48,6 +48,9 @@ function add_owncloud_client {
   print_result "${?}" "Added the ownCloud client repository to 'apt'"
 }
 
+# curl is needed to install the webmin repository, so install it if necessary
+apt_package_installer "curl"
+
 # discovered when installing from the Debian 11.2.0 DVD that the installer
 # didn't comment out all of the installation media lines in
 # '/etc/apt/sources.list', causing a problem when doing an 'apt update', so the
