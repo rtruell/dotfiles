@@ -89,8 +89,9 @@ if [[ "${computername}" == "nas"* ]]; then
     "php-xml"
     "php-zip"
     "unzip"
-    "owncloud-complete-files"
   )
+#    "owncloud-complete-files"
+
 
   # packages needed to run 'shaarli'.  in addition to these, 'apache2',
   # 'libapache2-mod-php', 'php-curl', 'php-gd', 'php-intl', 'php-mbstring' and
@@ -131,78 +132,6 @@ sudo sed -E 's/(GRUB_TIMEOUT=).*/\110/' -i /etc/default/grub  # change the timeo
 print_result "${?}" "Changed the timeout value for 'grub'"
 sudo update-grub  # update grub so the new value takes effect
 print_result "${?}" "Updated 'grub'"
-
-# if not installing on a Raspberry Pi, install IFL
-if [[ "${computername}" != "rpi"* ]]; then
-  ifldir="${HOME}/ifl"
-  [[ -d "${ifldir}" ]]  # check to see if the directory to install IFL in exists
-  retcode="${?}"
-  if [[ "${retcode}" == 0 ]]; then
-    print_result retcode "'${ifldir}' exists"  # it exists
-  else
-    mkdir "${ifldir}"  # it doesn't exist, so create it
-    print_result "${?}" "Created '${ifldir}'"
-  fi
-  sudo cp -a /etc/grub.d/40_custom /etc/grub.d/40_custom-orig  # back up '/etc/grub.d/40_custom'
-  print_result "${?}" "Backed up '/etc/grub.d/40_custom'"
-  sudo cp -a /boot/grub/grub.cfg /boot/grub/grub.cfg-orig  # back up '/boot/grub/grub.cfg'
-  print_result "${?}" "Backed up '/boot/grub/grub.cfg'"
-  unzip -d "${ifldir}" "${programtmp}"/ifl*.zip >/dev/null  # install IFL
-  print_result "${?}" "Installed IFL"
-  rm "${programtmp}"/ifl*.zip  # don't need the IFL installation file anymore, so delete it
-  print_result "${?}" "Deleted the IFL installation file"
-  currdir=${PWD}  # preserve the current directory
-  cd "${ifldir}"  # change to the IFL directory
-  print_result "${?}" "Changed to '${ifldir}'"
-  unzip config.zip >/dev/null  # unzip the configuration files
-  print_result "${?}" "Installed IFL's configuration files"
-  mv config.txt config.txt.orig  # backup 'config.txt'
-  print_result "${?}" "Backed up 'config.txt'"
-  for i in ${iflconfigfiles[@]}; do
-    mv ../"${i}" .  # move the license and config files to where they belong
-    print_result "${?}" "Moved '${i}' to '${ifldir}'"
-    chmod 644 "${i}"  # make sure the file permissions are set properly
-    print_result "${?}" "Set the file permissions for '${i}'"
-  done
-  mv ../daily-backup ./scripts  # move the backup script to where it belongs
-  print_result "${?}" "Moved 'daily-backup' to '${ifldir}/scripts'"
-
-  # IFL has some dependencies which need to be installed
-  declare -a dependencies=(
-    "lib32z1"
-    "libncursesw5:i386"
-    "libstdc++6:i386"
-  )
-  sudo dpkg --add-architecture i386  # IFL needs the 32-bit shared libraries, so add the i386 architecture to get to them
-  print_result "${?}" "i386 architecture added to apt"
-  retcode=1
-  while [[ "${retcode}" != 0 ]]; do
-    sudo apt update  # update 'apt' so the libraries can be installed, and make sure the update actually happened
-    retcode="${?}"
-  done
-  print_result "${retcode}" "apt updated"
-  for i in "${dependencies[@]}"; do  # loop through the array of dependencies to be installed ...
-    yes | sudo apt install "${i}"  # ... installing them, automatically answering 'yes' to any prompts ...
-    print_result "${?}" "Installed ${i}"  # ... and printing a message giving the status of the installation
-  done
-
-  # configure IFL
-  sudo ./setup
-  print_result "${?}" "Configured IFL"
-
-  # add the user to the 'disk' group so IFL can be run without 'sudo'
-  sudo adduser "${username}" disk >/dev/null
-  print_result "${?}" "Added '${username}' to the 'disk' group"
-
-  # create and install the GRUB files
-  clear
-  sudo ./makeGRUB
-  print_result "${?}" "Created and installed the GRUB files"
-
-  # change back to where we were
-  cd "${currdir}"
-  print_result "${?}" "Changed back to '${currdir}'"
-fi
 
 # set the RTC to local time
 sudo timedatectl set-local-rtc 1
@@ -358,33 +287,33 @@ sudo smbpasswd -a "${username}"
 print_result "${?}" "Added '${username}' to samba"
 
 if [[ "${computername}" == "nas"* ]]; then
-  # the 'ddclient' config file was copied to $HOME earlier.  now that 'ddclient'
-  # has been installed, the config file is moved to where it belongs
-  sudo mv /etc/ddclient.conf /etc/ddclient.conf.orig  # backup '/etc/ddclient.conf' just in case
-  print_result "${?}" "Backed up '/etc/ddclient.conf'"
-  sudo mv "${HOME}"/ddclient.conf /etc/ddclient.conf  # move 'ddclient.conf' to where it belongs
-  print_result "${?}" "Moved the ddclient config file to where it belongs"
-  sudo chown root:root /etc/ddclient.conf  # set the owner/group properly
-  print_result "${?}" "Set the owner/group for '/etc/ddclient.conf'"
-  sudo chmod 600 /etc/ddclient.conf  # set its permissions
-  print_result "${?}" "Set permissions for '/etc/ddclient.conf'"
+  # # the 'ddclient' config file was copied to $HOME earlier.  now that 'ddclient'
+  # # has been installed, the config file is moved to where it belongs
+  # sudo mv /etc/ddclient.conf /etc/ddclient.conf.orig  # backup '/etc/ddclient.conf' just in case
+  # print_result "${?}" "Backed up '/etc/ddclient.conf'"
+  # sudo mv "${HOME}"/ddclient.conf /etc/ddclient.conf  # move 'ddclient.conf' to where it belongs
+  # print_result "${?}" "Moved the ddclient config file to where it belongs"
+  # sudo chown root:root /etc/ddclient.conf  # set the owner/group properly
+  # print_result "${?}" "Set the owner/group for '/etc/ddclient.conf'"
+  # sudo chmod 600 /etc/ddclient.conf  # set its permissions
+  # print_result "${?}" "Set permissions for '/etc/ddclient.conf'"
 
-  # the settings in '/etc/default/ddclient' override ones set in
-  # '/etc/ddclient.conf', even though it's supposed to be the other way around.
-  # so now '/etc/default/ddclient' is changed so that 'ddclient' only checks for
-  # a new external IP address once an hour, instead of every 5 minutes
-  sudo sed -E 's/(daemon_interval=).*/\1"1h"/' -i /etc/default/ddclient
-  print_result "${?}" "Changed the delay value for 'ddclient'"
+  # # the settings in '/etc/default/ddclient' override ones set in
+  # # '/etc/ddclient.conf', even though it's supposed to be the other way around.
+  # # so now '/etc/default/ddclient' is changed so that 'ddclient' only checks for
+  # # a new external IP address once an hour, instead of every 5 minutes
+  # sudo sed -E 's/(daemon_interval=).*/\1"1h"/' -i /etc/default/ddclient
+  # print_result "${?}" "Changed the delay value for 'ddclient'"
 
-  # if installing on 'nasbackup', 'ddclient' should be disabled so it won't
-  # interfere with the instance running on 'nas'
-  if [[ "${computername}" == "nasbackup" ]]; then
-    sudo systemctl disable ddclient
-    print_result "${?}" "Disabled 'ddclient' on 'nasbackup"
-  fi
+  # # if installing on 'nasbackup', 'ddclient' should be disabled so it won't
+  # # interfere with the instance running on 'nas'
+  # if [[ "${computername}" == "nasbackup" ]]; then
+  #   sudo systemctl disable ddclient
+  #   print_result "${?}" "Disabled 'ddclient' on 'nasbackup"
+  # fi
 
-  # install 'ownCloud' server
-  source ./ownCloudServer.sh
+  # # install 'ownCloud' server
+  # source ./ownCloudServer.sh
 
   # install 'shaarli'
   shaarlidir="/nas/Shaarli"  # shaarli install directory
