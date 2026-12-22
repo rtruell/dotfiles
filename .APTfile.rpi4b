@@ -16,12 +16,10 @@ fontconfig
 fortune  # fortune cookie program
 fortunes  # fortune cookies
 fortunes-debian-hints  # fortune cookies containing hints about using Debian
-fortunes-off  # offensive fortune cookies
 gcc
 gdebi-core  # command line '.deb' installer
 gparted
 gzip
-hardinfo  # info about computer's hardware
 k4dirstat  # graphical 'du'
 liquidprompt  # fancy command line prompt
 locales
