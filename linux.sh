@@ -319,7 +319,7 @@ if [[ "${computername}" == "nas"* ]]; then
   shaarlidir="/nas/Shaarli"  # shaarli install directory
   if [[ -d "${shaarlidir}" ]]; then  # if the install directory already exists
     print_warn "'${shaarlidir}' already exists\n"  # say so
-    mv "${shaarlidir}" "${shaarlidir}".orig  # and back it up for later comparison
+    sudo mv "${shaarlidir}" "${shaarlidir}".orig  # and back it up for later comparison
     print_result "${?}" "backed up '${shaarlidir}' for later comparison"
   fi
   sudo unzip -d /nas "${HOME}"/shaarli-full.zip >/dev/null  # install 'shaarli'
@@ -434,6 +434,10 @@ if [[ -d "${HOME}/.config/sublime-text/Packages/User" ]]; then  # if the 'User' 
   print_warn "The 'User' directory for 'sublime text' already exists\n"  # say so
   mv ${HOME}/.config/sublime-text/Packages/User ${HOME}/.config/sublime-text/Packages/User.old  # and back it up for later comparison
   print_result "${?}" "Backed it up for later comparison"
+else
+  print_result "The directories for 'sublime text' don't exist yet\n"
+  mkdir -p "${HOME}/.config/sublime-text/Packages"
+  print_result "Created them\n"
 fi
 symlink_single_file "${HOME}/dotfiles/SublimeText/User" "${HOME}/.config/sublime-text/Packages/User"  # symlink the 'User' directory
 
