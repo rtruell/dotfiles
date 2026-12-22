@@ -472,31 +472,6 @@ if [[ "${retcode}" == 0 ]]; then
         print_result "${?}" "Copied ${i} to '${programtmp}'"
       done
 
-      # the Terabyte programs live in their own directory, and the path to their
-      # directory depends on the machine being installed on.  so, set
-      # 'iflprogramdir' appropriately and copy the IFL files...unless installing
-      # on a Raspberry Pi
-      if [[ "${computername}" != "rpi"* ]]; then
-        declare -a iflconfigfiles=(
-          "BOOTITBM.INI"
-          "config.txt"
-          "ifl.ini"
-        )
-        if [[ "${computername}" == "nas"* ]]; then
-          iflprogramdir="/nas/data/Downloads/TeraByte/InUse/Installed"
-        else
-          iflprogramdir="/mountpoint/Downloads/TeraByte/InUse/Installed"
-        fi
-        cp -a "${iflprogramdir}"/ifl_en_cui_x64* "${programtmp}"
-        print_result "${?}" "Copied IFL to '${programtmp}'"
-        for i in ${iflconfigfiles[@]}; do
-          cp -a "${iflprogramdir}/ConfigFiles/${i}" "${HOME}"
-          print_result "${?}" "Copied '${i}' to '${HOME}'"
-        done
-        cp -a "${iflprogramdir}/ConfigFiles/daily-backup" "${HOME}"
-        print_result "${?}" "Copied 'daily-backup' script to '${HOME}'"
-      fi
-
       # if installing on 'nas' or 'nasbackup', copy the 'shaarli' .zip file to
       # $HOME to be installed later
       if [[ "${computername}" == "nas"* ]]; then
