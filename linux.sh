@@ -435,9 +435,9 @@ if [[ -d "${HOME}/.config/sublime-text/Packages/User" ]]; then  # if the 'User' 
   mv ${HOME}/.config/sublime-text/Packages/User ${HOME}/.config/sublime-text/Packages/User.old  # and back it up for later comparison
   print_result "${?}" "Backed it up for later comparison"
 else
-  print_result "The directories for 'sublime text' don't exist yet\n"
+  print_result "${?}" "The directories for 'sublime text' don't exist yet\n"
   mkdir -p "${HOME}/.config/sublime-text/Packages"
-  print_result "Created them\n"
+  print_result "${?}" "Created them\n"
 fi
 symlink_single_file "${HOME}/dotfiles/SublimeText/User" "${HOME}/.config/sublime-text/Packages/User"  # symlink the 'User' directory
 
