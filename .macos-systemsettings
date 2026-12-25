@@ -43,6 +43,12 @@ else
       SystemLocalHostName="macmini"
       SystemNetBIOSName="macmini"
       ;;
+    macmini2)
+      SystemComputerName="Ricks New Mac mini"
+      SystemHostName="macmini2"
+      SystemLocalHostName="macmini2"
+      SystemNetBIOSName="macmini2"
+      ;;
     *)
       SystemComputerName="default"
       SystemHostName="default"
