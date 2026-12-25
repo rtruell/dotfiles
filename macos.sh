@@ -96,7 +96,7 @@ print_result "${?}" "Agreed to the XCode licence"
 
 # minimal macOS installation requirements for 'Homebrew' keep changing, so check
 # to see if this system can run it...if so, install it.
-brew_macOS_version=$(curl -Ls brew.sh | grep -i "macOS \(" |cut -d' ' -f 16 | sed 's|<[^>]*>||g')  # get the minimum macOS version currently supported
+brew_macOS_version=$(curl -Ls brew.sh | grep -i "macOS (" |cut -d' ' -f 16 | sed 's|<[^>]*>||g')  # get the minimum macOS version currently supported
 if [[ "${SYSTEM_VERSION%%.*}" -ge "${brew_macOS_version}" ]]; then
   print_result "${?}" "This version of macOS can run Homebrew...installing"
   # temporarily export some environment variables for Homebrew.  this is done
